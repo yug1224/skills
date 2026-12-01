@@ -12,11 +12,11 @@ skills / rules / commands / agents を横断し、global・shared・project の 
 
 ## 探索範囲
 
-| scope   | 根                                                                                         |
-| ------- | ------------------------------------------------------------------------------------------ |
-| global  | `~/.claude/`, `~/.cursor/`, `~/.agents/`                                                   |
-| shared  | `~/.config/shared/ai/`（dotfiles の `make mise` 展開先。hooks・docs・`rules/meta`）        |
-| project | `<cwd>/.claude/`, `<cwd>/.cursor/`, `<cwd>/.agents/`, `<cwd>/AGENTS.md`, `<cwd>/CLAUDE.md` |
+| scope   | 根                                                                                                         |
+| ------- | ---------------------------------------------------------------------------------------------------------- |
+| global  | `~/.claude/`, `~/.cursor/`, `~/.grok/`, `~/.agents/`                                                       |
+| shared  | `~/.config/shared/ai/`（dotfiles の `make mise` 展開先。hooks・docs・`rules/meta`）                        |
+| project | `<cwd>/.claude/`, `<cwd>/.cursor/`, `<cwd>/.grok/`, `<cwd>/.agents/`, `<cwd>/AGENTS.md`, `<cwd>/CLAUDE.md` |
 
 各根の `skills/` `rules/` `commands/` `agents/` を Glob する。`.local.*` は gitignore されていても対象にし、`_archived/` は除外する。存在しないパスは失敗扱いにしない。
 
@@ -24,8 +24,8 @@ skills / rules / commands / agents を横断し、global・shared・project の 
 
 - `~/.claude/skills/` の Skill は `gh skill install` が入れたコピー。frontmatter の `metadata` に入手元がある。名前が `local-` で始まるもの（`local-*` と `local-rules`）は local、それ以外は shared として数える。`metadata` が無いものは手で置いたものとして所見に挙げる
 - `~/.claude/skills/` を直接直すと、次に入れ直したとき（`skills:update`）に上書きされる。直すなら入手元のリポジトリを直す
-- Cursor は `~/.claude/skills` と `<cwd>/.claude/skills` も読む。`~/.cursor/skills` / `.cursor/skills` / `.agents/skills` と同名の Skill があれば、Cursor で二重表示になるので衝突として挙げる
-- `~/.cursor/skills-cursor/` は Cursor 同梱。列挙だけする
+- Grok Build は `~/.claude/skills` と `<cwd>/.claude/skills` も読む。`~/.cursor/skills` / `.cursor/skills` / `.agents/skills` と同名の Skill があれば、Grok Build で二重表示になるので衝突として挙げる
+- `~/.cursor/skills-cursor/` は Grok Build 同梱。列挙だけする
 
 ## 出力フォーマット
 

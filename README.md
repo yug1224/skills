@@ -1,6 +1,6 @@
 # skills
 
-Claude Code と Cursor で使う Agent Skills。[yug1224/dotfiles](https://github.com/yug1224/dotfiles) の `make mise` が、このリポジトリを `~/Workspaces/yug1224/skills` に clone し（mise の `[bootstrap.repos]`）、`gh skill install --from-local` で `~/.claude/skills/` を作り直す（Cursor も同じ場所を読む）。
+Claude Code と Grok Build で使う Agent Skills。[yug1224/dotfiles](https://github.com/yug1224/dotfiles) の `make mise` が、このリポジトリを `~/Workspaces/yug1224/skills` に clone し（mise の `[bootstrap.repos]`）、`gh skill install --from-local` で `~/.claude/skills/` を作り直す（Grok Build も同じ場所を読む）。
 
 ## インストール
 
