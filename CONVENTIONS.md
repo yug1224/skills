@@ -13,7 +13,7 @@
 
 ファイル名は kebab-case。Skill は `<verb>-<object>`（ローカル Skill は先頭に `local-`）で、動詞は `suggest` / `review` / `plan` / `analyze` / `apply` / `create` から選ぶ（勝手に増やさない。`create` は動画などの生成物をファイルに書き出す Skill に使う）。例外は規約の置き場だけの参照専用 Skill（`shared-rules` / `local-rules`）で、`disable-model-invocation: true` を付ける。業務リポジトリ側の Skill は名詞先頭にして名前空間を分ける（dotfiles の `packages/shared/ai/docs/project-skills.md`）。
 
-Skill は frontmatter（`name` / `description`）を本文先頭に持つ。`name` はディレクトリ名と一致させ、`description` に「何をするか」と「いつ使うか」を書く（Cursor はこれで自動適用を判断する）。公開側の Skill は `license` も書く（自作は `MIT`、外部を蒸留したものは原典のライセンス）。private リポジトリの Skill には書かない。ルールに frontmatter は書かない。`gh skill` は `skills/*/SKILL.md` を探すので、private リポジトリでも Skill は `skills/` 直下に置く。
+Skill は frontmatter（`name` / `description`）を本文先頭に持つ。`name` はディレクトリ名と一致させ、`description` に「何をするか」と「いつ使うか」を書く（Grok Build はこれで自動適用を判断する）。公開側の Skill は `license` も書く（自作は `MIT`、外部を蒸留したものは原典のライセンス）。private リポジトリの Skill には書かない。ルールに frontmatter は書かない。`gh skill` は `skills/*/SKILL.md` を探すので、private リポジトリでも Skill は `skills/` 直下に置く。
 
 ## Skill の自動発火
 
@@ -45,7 +45,7 @@ Skill への上書きは `local-rules/references/overlays/<skill>.md` に置き�
 | レビュー     | `skills/review-pr/SKILL.md`・`code-review-rule.md` + 任意の `.local.md` |
 | レビュー対応 | `review-feedback-rule.md`・`code-review-rule.md` + 任意の `*.local.md`  |
 
-実装とレビューの方針を 1 ファイルに混在させない。重要度・比較先・指摘の絞り方は `code-review-rule.md` に一本化し、指摘する側と直す側で同じ基準を使う。反証の手順と出力の型は `review-report-rule.md` にまとめ、`/review-blog` も同じ形式で返す。コードレビューは `/review-pr`（固定テンプレートのレポート。Cursor でも同じ名前で使う）で行い、Claude Code 組み込みの `/code-review` は形式を問わないときに使う。
+実装とレビューの方針を 1 ファイルに混在させない。重要度・比較先・指摘の絞り方は `code-review-rule.md` に一本化し、指摘する側と直す側で同じ基準を使う。反証の手順と出力の型は `review-report-rule.md` にまとめ、`/review-blog` も同じ形式で返す。コードレビューは `/review-pr`（固定テンプレートのレポート。Grok Build でも同じ名前で使う）で行い、Claude Code 組み込みの `/code-review` は形式を問わないときに使う。
 
 ## 書かないもの
 
