@@ -1,6 +1,6 @@
 ---
 name: review-blog
-description: ブログ記事を 7 観点（防御力・炎上リスク・人間らしさ等）で採点し、判定と P0/P1/P2 の指摘（P0/P1 は書き換え例つき）を review-pr と同じ形式で返す。ブログ記事の評価・レビューを頼まれたときに使う（記事は書き換えない）
+description: ブログ記事を 7 観点（防御力・炎上リスク・人間らしさ等）で採点し、判定と P0/P1/P2 の指摘を review-pr と同じ形式で返す。ブログ記事の評価・レビューを頼まれたときに使う（記事は書き換えない）
 license: MIT
 ---
 
@@ -13,7 +13,7 @@ license: MIT
 1. `~/.claude/skills/shared-rules/references/blog/blog-review-rule.md` と `~/.claude/skills/shared-rules/references/conventions/review-report-rule.md` を Read する
 2. 想定読者と記事の目的を決め、7 観点で採点する
 3. 減点の原因になった箇所を「重要度」に従って指摘の下書きにし、`review-report-rule` の「反証」を通す
-4. `~/.claude/skills/yomiyasu/SKILL.md` を Read して指摘と書き換え例の文章を推敲する（存在するときだけ）。推敲後も出力テンプレートとスコアを優先する
+4. `~/.claude/skills/yomiyasu/SKILL.md` を Read して指摘の文章を推敲する（存在するときだけ）。推敲後も出力テンプレートとスコアを優先する
 5. 出力テンプレートで提示する。判定のラベルは ✅ 公開してよい / ⚠️ 改善の余地あり / ❌ 公開前に直す。「対象 / スコープ」に下の「スコア表」を置く
 
 ## 重要度
@@ -24,7 +24,7 @@ license: MIT
 | **P1**   | 根拠のない断言（観点 1）・論理の飛躍（観点 2）・手順が欠けて再現できない（観点 3）  |
 | **P2**   | 読みやすさ・伝え方・人間らしさ（観点 4・5・7）の改善                                |
 
-場所は見出しと該当文の短い引用で示す。P0 / P1 の直し方には Before / After の書き換え例を添える。
+場所は見出しと該当文の短い引用で示す。
 
 ## スコア表
 
