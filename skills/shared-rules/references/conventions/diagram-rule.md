@@ -68,6 +68,7 @@ archify の出力は単体の HTML である。置き場所によって載せる
 
 - PNG は `node ~/.claude/skills/archify/bin/archify.mjs export-svg <type> <candidate.json> <出力の stem> --theme light` で SVG を書き出し、`rsvg-convert -z 2 <stem>.svg -o <stem>.png` で作る（`rsvg-convert` は Homebrew の `librsvg`）。ビューアの Export メニューで書き出した PNG でもよい
 - PR の本文では、図を置く位置に PNG の相対パスで `![図の説明](./<PNG のパス>)` と書く。`gh pr create` か `gh pr edit` に `--body-file <本文> --attach <PNG のパス>` を付けると、PNG がアップロードされ、参照がアップロード先の URL に書き換わる（gh 2.105.0 で確認。相対パスは本文ファイルのディレクトリ基準）
+- 既にある PR の図を差し替えるときも同じく `gh pr edit --attach` で上げ直す。ブラウザで添付したり、利用者に手で貼るよう頼んだりしない
 - Notion の HTML ブロックは埋め込んだ後に中身を編集できない。図を直したら HTML を作り直してアップロードし直す
 - 作った HTML はリポジトリにコミットしない。生成元の JSON も同じ
 
