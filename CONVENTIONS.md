@@ -8,6 +8,7 @@
 | -------------- | ------------------------------------ | ------------------------------------------------------- |
 | Skill          | `<verb>-<object>/SKILL.md`           | `skills/`（条件付きで読む大きい素材だけ `references/`） |
 | ルール         | `<topic>-rule.md`                    | `skills/shared-rules/references/<domain>/`              |
+| 検査スクリプト | `check-<対象>.py` と `.test.sh`      | `skills/shared-rules/scripts/`                          |
 | ローカル Skill | `local-<verb>-<object>/SKILL.md`     | private リポジトリの `skills/`                          |
 | ローカル上書き | `<basename>.local.md` / `<skill>.md` | `skills/local-rules/references/<domain>/` / `overlays/` |
 
@@ -49,7 +50,21 @@ Skill への上書きは `local-rules/references/overlays/<skill>.md` に置き�
 
 ## 書かないもの
 
-モデルが指示なしでも守ることは書かない。例: 汎用のレビュー観点、Conventional Commits の type の説明、`gh` / `git` の基本的な使い方、出力前の自己点検、読んだルールの自己申告（ツール呼び出しは UI に表示される）、ハーネスや MCP がすでに注入している内容。ルールに残すのは、この環境だけの決まりと、モデルの既定の癖を矯正する指示だけにする。
+モデルが指示なしでも守ることは書かない。例: 汎用のレビュー観点、Conventional Commits の type の説明、`gh` / `git` の基本的な使い方、出力前の自己点検、読んだルールの自己申告（ツール呼び出しは UI に表示される）、ハーネスや MCP がすでに注入している内容。ルールに残すのは、この環境だけの決まりと、モデルの既定の癖を矯正する指示だけにする。汎用のレビュー観点でも、セルフレビューを通した PR で人のレビューから繰り返し指摘された種類（`code-review-rule.md` の「見落としやすい観点」）は、癖の矯正として残す。
+
+## eval
+
+`evals/<skill>-<case>/` を持つ Skill（review-pr / review-blog / suggest-pr-description / suggest-commit-message / suggest-review-reply / analyze-issue / suggest-branch-name）を変えたら、変更前と変更後で `pnpm run eval --case '<skill>-*'` を回し、両方の点数を [evals/BASELINE.md](evals/BASELINE.md) に 1 行ずつ足して、PR 本文にも書く。grader だけを変えたときも同じにする。PR の CI（`scripts/check-baseline.sh`）が、eval を持つ Skill、そのケース、その Skill がパスを書いて読む shared-rules の規約のどれかを変えたのに行が無いと落とす。LLM の費用がかかり認証も要るので、CI では回さない。
+
+- 決定的な grader（`regex` / `tool_used`）は毎回すべて通す
+- `llm` grader は、Skill なしの比較（ablation）を上回り（サマリーの Δ は regex を含む平均なので、llm grader の行を見る）、変更前より下がらないこと。上回らないなら、足したルールが効いていないので消すことを考える
+- ケースの入力は公開リポジトリの差分か架空の課題にし、下の漏洩チェックを当てる。プロンプトは `/<skill>` ではなく自然文で Skill を呼ぶ（Skill なしの側で未知のコマンドにならないように）。eval は一時ホームで動き `~/.claude/skills/` が無いので、`append_system_prompt` で plugin 内の `skills/` へ読み替えさせる（既存ケースの一文を写す）
+
+### yomiyasu を読ませる Skill
+
+推敲の yomiyasu（`~/.claude/skills/yomiyasu/SKILL.md`。4 万字を超える）を Read させるのは、文章そのものが成果物の Skill（PR 本文・開発ログ・ブログ）だけにする。コミットメッセージ・コードレビューの指摘・レビューへの返信のように短いか固定テンプレートのものには読ませない。読ませると費用が倍近くになり、review-pr ではテンプレートの見出しまで書き換えて grader が落ちた。review-blog は記事の文章への指摘なので読ませているが、review-pr と同じテンプレートを使うので、eval ケースを足したら有無を比べる。
+
+Skill に新しく読ませるときは、eval で有無を比べる。eval の一時ホームには yomiyasu が無いので、`git worktree add --detach` した一時 worktree の `skills/` に `~/.claude/skills/yomiyasu` を写し、作業ツリーの `skills/`（Read の手順を足した版）・`evals/`・`.claude-plugin/` も写して `--ablation none` で回す。作業ツリーで回した結果（yomiyasu なし）と比べ、点数が下がらず、上がるか文面が良くなるときだけ読ませる。
 
 ## 漏洩チェック（公開側に push する前）
 

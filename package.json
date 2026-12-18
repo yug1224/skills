@@ -5,13 +5,14 @@
   "scripts": {
     "fmt:check": "oxfmt --check --no-error-on-unmatched-pattern",
     "fmt:fix": "oxfmt --no-error-on-unmatched-pattern",
-    "skills:check": "gh skill publish --dry-run",
-    "upstream:check": "./scripts/check-upstream.sh"
+    "skills:check": "gh skill publish --dry-run && ./scripts/check-skills.sh && ./scripts/check-skills.test.sh && ./scripts/check-baseline.test.sh && skills/shared-rules/scripts/check-review-report.test.sh",
+    "secret:check": "git ls-files -z | xargs -0 secretlint --secretlintignore .gitignore",
+    "upstream:check": "./scripts/check-upstream.sh",
+    "eval": "claude plugin eval . --no-publish"
   },
   "devDependencies": {
-    "@secretlint/secretlint-rule-preset-recommend": "^13.1.0",
-    "oxfmt": "^0.76.0",
-    "secretlint": "^13.1.0"
+    "oxfmt": "^0.81.0",
+    "secretlint": "^14.1.0"
   },
   "packageManager": "pnpm@10.34.3"
 }

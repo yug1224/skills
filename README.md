@@ -20,9 +20,19 @@ gh skill install ~/Workspaces/yug1224/skills --from-local --all --agent claude-c
 skills/
 ├── <verb>-<object>/SKILL.md   # ワークフロー（条件付きで読む大きい素材だけ references/）
 └── shared-rules/              # 複数の Skill が Read する規約の置き場（参照専用・自動では呼ばれない）
-    └── references/{conventions,blog}/*.md
-scripts/check-upstream.sh      # 出典表の gist が更新されていないか確かめる
+    ├── references/{conventions,blog}/*.md
+    └── scripts/check-review-report.py  # レビューレポートの形を、出す前に確かめる
+scripts/
+├── check-upstream.sh          # 出典表の gist が更新されていないか確かめる
+├── check-skills.sh            # 動詞・description・~/.claude/skills/ の参照先を確かめる
+└── check-baseline.sh          # eval を持つ Skill か、それが読む規約を変えたのに evals/BASELINE.md に行が無ければ落とす（CI の PR だけ）
+                               # check-*.test.sh はそれぞれの検査のテスト
+evals/
+├── <skill>-<case>/            # claude plugin eval のケース（prompt.md と graders/）
+└── BASELINE.md                # 変更前と変更後の点数の記録
 ```
+
+外部の Skill に頼る箇所がある。grilling（analyze-issue の質疑）・archify（図）・yomiyasu（推敲）は dotfiles の `skills:update` が版を固定して入れる。dotfiles を使わずに入れたときは、grilling と archify が無ければ代わりの手順（1 問ずつ問う・Mermaid）で進み、yomiyasu は推敲を飛ばす。
 
 規約の Git 外の上書きは `~/.claude/skills/local-rules/references/<domain>/<name>.local.md` に置く想定で、存在するときだけ Read する。無くても動く。命名・配置・上書きの決まりと push 前の漏洩チェックは [CONVENTIONS.md](CONVENTIONS.md)。
 
@@ -33,13 +43,15 @@ pnpm install
 lefthook install
 ```
 
-| コマンド                  | 内容                                                                                        |
-| ------------------------- | ------------------------------------------------------------------------------------------- |
-| `pnpm run fmt:fix`        | oxfmt で整形する（pre-commit でも staged ファイルに走る）                                   |
-| `pnpm run skills:check`   | `gh skill publish --dry-run` で、name とディレクトリ名の一致や必須の frontmatter を検証する |
-| `pnpm run upstream:check` | 下の出典表の gist が更新されていないか確かめる                                              |
+| コマンド                  | 内容                                                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm run fmt:fix`        | oxfmt で整形する（pre-commit でも staged ファイルに走る）                                                                                                                 |
+| `pnpm run skills:check`   | `gh skill publish --dry-run` で name とディレクトリ名の一致や必須の frontmatter を、`scripts/check-skills.sh` で動詞・description・`~/.claude/skills/` の参照先を検証する |
+| `pnpm run secret:check`   | 追跡中の全ファイルに secretlint をかける                                                                                                                                  |
+| `pnpm run upstream:check` | 下の出典表の gist が更新されていないか確かめる                                                                                                                            |
+| `pnpm run eval`           | `evals/` のケースを `claude plugin eval` で採点する（手元だけ。CONVENTIONS.md「eval」）                                                                                   |
 
-pre-commit は oxfmt と secretlint を回す。CI は `fmt:check` と `skills:check` を回す。
+pre-commit は oxfmt と secretlint を回す。CI は `fmt:check`・`secret:check`・`skills:check`・shellcheck を回し、PR では `check-baseline.sh` で eval の点数の記録漏れも見る。
 
 ## ライセンス
 

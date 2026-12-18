@@ -5,7 +5,8 @@
 ## 場所
 
 - `jq -r '.plugins["pstack@cursor-plugins"][0].installPath' ~/.claude/plugins/installed_plugins.json` の出力を `<pstack>` とする
-- 見つからなければその手順を飛ばし、終了報告に「pstack なし: <手順> を省略」と書く
+- 無ければ（Grok Build は pstack を Claude Code と別に入れる）、`grep -l '"name": *"pstack"' ~/.cursor/plugins/cache/*/*/*/plugin.json | xargs -n1 dirname | xargs ls -td | head -1` の出力を `<pstack>` とする（キャッシュのフォルダ名は手元では `pstack`、クラウドでは数値 ID なので、`plugin.json` の `name` で探す）
+- どちらにも無ければその手順を飛ばし、終了報告に「pstack なし: <手順> を省略（<探した場所と、そこに無かったもの>）」と書く
 
 ## 使い方
 
