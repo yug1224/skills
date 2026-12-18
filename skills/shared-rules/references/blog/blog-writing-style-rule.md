@@ -1,16 +1,10 @@
----
-name: apply-blog-writing-style
-description: yug1224（ぷーじ）の過去記事から抽出したブログの文体・構成・トーン（挨拶、はじめに／おわりに、です・ます＋口語、見出し・段落・埋め込みリンクの流儀）と、日本語技術文書の規範に対する blog 用の Override。Zenn・Qiita などのブログ記事を書く・推敲するときに使う
-license: MIT
----
-
 # ブログ執筆スタイルガイド
 
 yug1224（ぷーじ）の過去記事から抽出した文体・構成・トーンのルール。
 
 ## 基底規範との関係
 
-作業前に `~/.claude/skills/apply-japanese-tech-writing/SKILL.md`（JTW）を Read し、体験記・読み物なら `~/.claude/skills/apply-cognitive-rhythm-writing/SKILL.md`（CRW）も Read する。矛盾時は本ファイルを優先する（blog コンテキスト）。
+作業前に `~/.claude/skills/apply-japanese-tech-writing/SKILL.md`（JTW）を Read し、体験記・読み物なら `~/.claude/skills/shared-rules/references/blog/cognitive-rhythm-rule.md`（CRW）も Read する。矛盾時は本ファイルを優先する（blog コンテキスト）。
 
 ### Override 表（blog が勝つ）
 

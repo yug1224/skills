@@ -8,7 +8,7 @@ metadata:
 
 # 日本語技術文書の既定規範
 
-日本語の技術文書・記事を書く・推敲するときに必ず適用する。書き上げたら「LLM っぽい表現」と「翻訳調」の 2 節で点検する。
+日本語の技術文書・記事を書く・推敲するときに必ず適用する。書き上げたら「LLM っぽい表現」と「翻訳調」の 2 節で点検する。Zenn・Qiita などのブログ記事なら `~/.claude/skills/shared-rules/references/blog/blog-writing-style-rule.md` も Read し、矛盾時はそちらを優先する。
 
 ## LLM っぽい表現の禁止（優先点検）
 

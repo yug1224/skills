@@ -10,7 +10,7 @@ license: MIT
 
 ## Steps
 
-1. `~/.claude/skills/shared-rules/references/conventions/code-review-rule.md` と `review-report-rule.md` を Read する。`~/.claude/skills/local-rules/references/conventions/code-review-rule.local.md` が存在すれば Read する（矛盾時は `.local.md` を優先）。`~/.claude/skills/` が無い環境（クラウドのエージェントなど）では、`~/.claude/skills/` をこの SKILL.md のある Skill フォルダの親（`shared-rules/`・`local-rules/` が並ぶ場所）に読み替える。この読み替えは、以降の手順と、読んだ規約の中に書かれた `~/.claude/skills/` のパスにも当てる。そこにも `shared-rules/` が無ければ、同じ相対パスを `https://raw.githubusercontent.com/yug1224/skills/main/skills/shared-rules/` から取って読む（後の手順で実行するスクリプトも同じく一時ファイルに取る）。どれも読めなければ、リポジトリや他のレビュー Skill の型で代わりに出さず、読めなかったことを伝えて止める
+1. `~/.claude/skills/shared-rules/references/conventions/code-review-rule.md` と `review-report-rule.md` を Read する。`~/.claude/skills/local-rules/references/conventions/code-review-rule.local.md` が存在すれば Read する（矛盾時は `.local.md` を優先）。`~/.claude/skills/` が無い環境（クラウドのエージェントなど）では、この SKILL.md のある Skill フォルダの親にある `shared-rules/SKILL.md`（無ければ `https://raw.githubusercontent.com/yug1224/skills/main/skills/shared-rules/SKILL.md`）の「パスの読み替え」に従う
 2. 対象を取る
    - PR: 読み取りの `gh`（`gh pr view` / `gh pr diff` / `gh pr checks`）で、タイトル・本文・ベースブランチ・差分・CI 状態・既存レビューコメントを取る。`gh` が使えなければ GitHub MCP で代替する
    - ローカル差分: `code-review-rule` の「対象と比較先」に従う
