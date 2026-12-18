@@ -70,4 +70,4 @@
 
 ## writing-style Override（独立採点しない）
 
-Override 違反が疑われるときだけ `~/.claude/skills/apply-blog-writing-style/SKILL.md` を Read する。結果は観点 4・7 に反映する。
+Override 違反が疑われるときだけ `~/.claude/skills/shared-rules/references/blog/blog-writing-style-rule.md` を Read する。結果は観点 4・7 に反映する。

@@ -13,8 +13,8 @@ license: MIT
 ### 1. ルールの読み込み
 
 - `~/.claude/skills/apply-japanese-tech-writing/SKILL.md`
-- `~/.claude/skills/apply-blog-writing-style/SKILL.md`
-- 体験記・読み物寄りのときだけ `~/.claude/skills/apply-cognitive-rhythm-writing/SKILL.md`
+- `~/.claude/skills/shared-rules/references/blog/blog-writing-style-rule.md`
+- 体験記・読み物寄りのときだけ `~/.claude/skills/shared-rules/references/blog/cognitive-rhythm-rule.md`
 
 ### 2. 入力の解析
 
@@ -64,4 +64,4 @@ license: MIT
 
 ## Guardrails
 
-衝突時は `apply-blog-writing-style`（blog Override）を優先する。
+衝突時は `blog-writing-style-rule.md`（blog Override）を優先する。

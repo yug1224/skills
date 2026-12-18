@@ -1,18 +1,12 @@
----
-name: apply-cognitive-rhythm-writing
-description: 説明的な日本語の文章に緩急を設計する規範。緩急を認知モードの切替（観察→逡巡→断定→再観察）と未回収の緊張の管理として扱い、文の拍・段落の密度・節の入り方・緩みと駄文の判別・執筆後の点検手順を定める。読ませたい章・記事・解説文を書くとき、または「密度はあるが平坦でおもしろくない」文章を診断・修正するときに使う
-license: Unlicense
-metadata:
-  source: https://gist.github.com/k16shikano/eb2929f13ed19c97188393d297be8432/a3b1e26beced71d582e13314fb6f5b179b023c76
----
-
 # 認知リズムを生むための日本語ライティング規範
+
+出典: [k16shikano gist](https://gist.github.com/k16shikano/eb2929f13ed19c97188393d297be8432/a3b1e26beced71d582e13314fb6f5b179b023c76)。ライセンスは原典に従い [Unlicense](https://gist.github.com/k16shikano/67625f2a7d96e3bbdfae8d571a936063)。
 
 密度が高くても退屈になるのは、全文が同じ認知モードだからである。観察→逡巡→断定→再観察の切替と、未回収の緊張の管理で推進力を作る。
 
 ## 併用
 
-作業前に `~/.claude/skills/apply-japanese-tech-writing/SKILL.md`（JTW）を Read する。本規範は緩急の設計に特化する。blog コンテキストでは `apply-blog-writing-style` の Override が JTW / 本規範より優先する。
+作業前に `~/.claude/skills/apply-japanese-tech-writing/SKILL.md`（JTW）を Read する。本規範は緩急の設計に特化する。blog コンテキストでは `blog-writing-style-rule.md` の Override が JTW / 本規範より優先する。
 
 ## 基本原理
 
