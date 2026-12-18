@@ -10,11 +10,12 @@ license: MIT
 
 ## Steps
 
-1. `~/.claude/skills/shared-rules/references/blog/blog-review-rule.md` と `~/.claude/skills/shared-rules/references/conventions/review-report-rule.md` を Read する
+1. `~/.claude/skills/shared-rules/references/blog/blog-review-rule.md` と `~/.claude/skills/shared-rules/references/conventions/review-report-rule.md` を Read する。`~/.claude/skills/` が無い環境（クラウドのエージェントなど）では、`~/.claude/skills/` をこの SKILL.md のある Skill フォルダの親（`shared-rules/`・`local-rules/` が並ぶ場所）に読み替える。この読み替えは、以降の手順と、読んだ規約の中に書かれた `~/.claude/skills/` のパスにも当てる。そこにも `shared-rules/` が無ければ、同じ相対パスを `https://raw.githubusercontent.com/yug1224/skills/main/skills/shared-rules/` から取って読む（後の手順で実行するスクリプトも同じく一時ファイルに取る）。どれも読めなければ、リポジトリや他のレビュー Skill の型で代わりに出さず、読めなかったことを伝えて止める
 2. 想定読者と記事の目的を決め、7 観点（`blog-review-rule`）と下の「技術記事 5 観点」で採点する
-3. 減点の原因になった箇所を「重要度」と「重点点検項目」に従って指摘の下書きにし、`review-report-rule` の「反証」を通す
-4. `~/.claude/skills/yomiyasu/SKILL.md` を Read して指摘の文章を推敲する（存在するときだけ）。推敲後も出力テンプレートとスコアを優先する
-5. 出力テンプレートで提示する。判定のラベルは ✅ 公開してよい / ⚠️ 改善の余地あり / ❌ 公開前に直す。「対象 / スコープ」に下の「スコア表」を置く
+3. 記事の外の事実と照らす。ツール・ライブラリ・サービスの挙動・実行順・既定値・版を述べた文を拾い、1 文ずつ公式ドキュメント（記事のリンク先を優先）か、手元で実行できる `--help` や記事が扱う実物のファイルで確かめる。食い違えば事実誤り（P0）の下書きにし、確かめられなかった文は「反証できなかった点」に回す。あわせて、記事の手順が頼っている機能（例: 設定のセクションやタスクの仕組み）を公式ドキュメントで見て、本文が初出で説明していなければ「重点点検項目」の初出説明の抜けとして拾う
+4. 減点の原因になった箇所を「重要度」と「重点点検項目」に従って指摘の下書きにし、`review-report-rule` の「反証」を通す
+5. `~/.claude/skills/yomiyasu/SKILL.md` を Read して指摘の文章を推敲する（存在するときだけ）。推敲後も出力テンプレートとスコアを優先する
+6. `review-report-rule` の「出す前の検査」を通してから、出力テンプレートで提示する。判定のラベルは ✅ 公開してよい / ⚠️ 改善の余地あり / ❌ 公開前に直す。「対象 / スコープ」に下の「スコア表」を置く
 
 ## 技術記事 5 観点（0.0-5.0、0.5 刻み）
 

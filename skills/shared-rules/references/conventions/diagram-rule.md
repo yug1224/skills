@@ -1,6 +1,6 @@
 # 図の規約
 
-PR・ADR など、レビューや判断のために読む文書に図を添えるときの決まり。図は archify スキル（`~/.claude/skills/archify/SKILL.md`）で作る。図は本文の説明を補うもので、本文を図だけに置き換えない。
+PR・ADR など、レビューや判断のために読む文書に図を添えるときの決まり。図は archify スキル（`~/.claude/skills/archify/SKILL.md`）で作る。archify が無ければ Mermaid で書く。図は本文の説明を補うもので、本文を図だけに置き換えない。
 
 ## 図を入れる場面
 
